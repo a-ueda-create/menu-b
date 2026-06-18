@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヘアサロン メニュー・料金</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff9fb;min-height:100vh;font-family:sans-serif;color:#3a1a28}
+
+/* ヘッダー */
+.nbar{background:#fbeaf0;border-bottom:0.5px solid #f4c0d1;padding:8px 16px;text-align:center}
+.nbar-t{font-size:13px;font-weight:700;color:#72243e}
+.nbar-s{font-size:11px;color:#993556;margin-top:2px}
+.sph{background:#fff;border-bottom:0.5px solid #f4c0d1;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.sph-ic{width:34px;height:34px;border-radius:50%;background:#fbeaf0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sph-ic i{font-size:17px;color:#d4537e}
+.sph-n{font-size:13px;font-weight:700;color:#3a1a28}
+.sph-s{font-size:10px;color:#a05070;margin-top:1px}
+
+/* ページタイトル */
+.page-ttl{padding:20px 16px 14px;border-bottom:0.5px solid #f4c0d1;background:#fff}
+.page-ttl h1{font-size:18px;font-weight:700;color:#3a1a28;letter-spacing:.04em}
+.page-ttl p{font-size:11px;color:#a05070;margin-top:4px}
+
+/* 注釈ボックス */
+.note-box{background:#fbeaf0;padding:12px 16px;font-size:10px;color:#72243e;line-height:1.9;border-bottom:0.5px solid #f4c0d1}
+.note-box strong{font-weight:700}
+
+/* カテゴリブロック */
+.cat-block{padding:0 16px 6px}
+
+/* カテゴリ見出し */
+.cat-label{display:flex;align-items:center;gap:10px;padding:18px 0 10px}
+.cat-label-line{flex:1;height:0.5px;background:#f4c0d1}
+.cat-label-text{font-size:13px;font-weight:700;color:#d4537e;letter-spacing:.12em;white-space:nowrap;flex-shrink:0}
+
+/* メニュー行 */
+.menu-row{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:0.5px solid #f9e0e8;gap:10px}
+.menu-row:last-child{border-bottom:none}
+.menu-left{flex:1}
+.menu-name{font-size:13px;font-weight:700;color:#3a1a28;margin-bottom:3px}
+.menu-desc{font-size:10px;color:#a05070;line-height:1.6}
+.menu-right{text-align:right;flex-shrink:0}
+.menu-price{font-size:14px;font-weight:700;color:#d4537e;white-space:nowrap}
+.menu-price-note{font-size:9px;color:#a05070;margin-top:2px;white-space:nowrap}
+
+/* 人気バッジ */
+.badge{display:inline-block;font-size:9px;font-weight:700;background:#d4537e;color:#fff;border-radius:3px;padding:1px 6px;margin-right:5px;vertical-align:middle}
+.badge.new{background:#e07090}
+
+/* カテゴリ区切り */
+.cat-divider{height:8px;background:#fbeaf0;border-top:0.5px solid #f4c0d1;border-bottom:0.5px solid #f4c0d1;margin:0 0 0}
+
+/* ロング料金テーブル */
+.long-table{background:#fbeaf0;border-radius:8px;padding:10px 12px;margin:8px 0 14px;font-size:10px}
+.long-table-title{font-weight:700;color:#72243e;margin-bottom:6px}
+.long-table-row{display:flex;justify-content:space-between;color:#993556;padding:2px 0}
+.long-table-row span:last-child{font-weight:700}
+
+/* 指名料テーブル */
+.rank-table{background:#fff3f7;border:0.5px solid #f4c0d1;border-radius:8px;padding:10px 12px;margin:8px 0 14px;font-size:10px}
+.rank-table-title{font-weight:700;color:#72243e;margin-bottom:6px}
+.rank-table-row{display:flex;justify-content:space-between;color:#993556;padding:2px 0}
+.rank-table-row span:last-child{font-weight:700}
+
+/* 末尾余白 */
+.footer-note{padding:16px 16px 32px;font-size:10px;color:#a05070;line-height:1.9;border-top:0.5px solid #f4c0d1;background:#fff}
+</style>
+</head>
+<body>
+
+<div class="nbar">
+  <div class="nbar-t">メニュー・料金サイトイメージ</div>
+  <div class="nbar-s">貴社メニューページに遷移できるようになっております</div>
+</div>
+<div class="sph">
+  <div class="sph-ic"><i class="ti ti-scissors"></i></div>
+  <div>
+    <div class="sph-n">貴社ロゴ・サロン名</div>
+    <div class="sph-s">※こちらはイメージです</div>
+  </div>
+</div>
+
+<div class="page-ttl">
+  <h1>メニュー・料金</h1>
+  <p>料金はすべて税込み表示です</p>
+</div>
+
+<div class="note-box">
+  <strong>ロング料金・指名料について</strong><br>
+  セミロング（あご下〜肩）＋¥700　／　ロング（肩〜脇）＋¥1,200　／　スーパーロング（脇下〜）＋¥1,800<br>
+  スタイリスト指名 ＋¥400　／　トップスタイリスト指名 ＋¥800　／　ディレクター指名 ＋¥1,100
+</div>
+
+<!-- カット -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">CUT</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">カット（ブロー込）</div>
+      <div class="menu-desc">シャンプー・ブロー込み</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥4,800</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">メンズカット（ブロー込）</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥4,500</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">大学生・専門学生カット</div>
+      <div class="menu-desc">学生証のご提示をお願いします</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥2,900</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">小学生〜高校生カット</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥2,600</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">お子様カット（〜園児）</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥2,300</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">前髪カット</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥900</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">シャンプー・ブロー</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥1,700</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-divider"></div>
+
+<!-- カラー -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">COLOR</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">全体カラー</div>
+      <div class="menu-desc">カット・ブロー別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥7,700〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">リタッチカラー</div>
+      <div class="menu-desc">根元のみを染めるカラー<br>カット・ブロー別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥5,500〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name"><span class="badge">人気</span>ハイライト・ローライト</div>
+      <div class="menu-desc">動きや立体感を出すデザインカラー<br>カット・ブロー別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥11,000〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">白髪染め（全体）</div>
+      <div class="menu-desc">カット・ブロー別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥7,200〜</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-divider"></div>
+
+<!-- パーマ -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">PERM</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">ナチュラルパーマ</div>
+      <div class="menu-desc">シャンプー・ブロー込　／　カット別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥8,800〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">デジタルパーマ</div>
+      <div class="menu-desc">長持ちすると評判のホット系パーマ<br>シャンプー・ブロー込　／　カット別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥13,200〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name"><span class="badge">人気</span>縮毛矯正</div>
+      <div class="menu-desc">クセをのばして半永久のツヤサラ髪へ<br>シャンプー・ブロー・前処理トリートメント込<br>カット別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥16,500〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">髪質改善ストレート</div>
+      <div class="menu-desc">まとまりやすい素直な髪質に回復<br>シャンプー・ブロー・中間処理トリートメント込<br>カット別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥13,200〜</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-divider"></div>
+
+<!-- トリートメント -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">TREATMENT</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">クリニックトリートメント</div>
+      <div class="menu-desc">ダメージを受けた髪に栄養を与え外側から補修<br>ドライ別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥3,300〜</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name"><span class="badge">おすすめ</span>4ステップトリートメント</div>
+      <div class="menu-desc">しなやかで柔らかさのある髪へ<br>ドライ別　／　ロング料金あり</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥6,600〜</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-divider"></div>
+
+<!-- ヘッドスパ -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">HEAD SPA</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">ヘッドスパ（30分）</div>
+      <div class="menu-desc">頭皮の皮脂・汚れをすっきりオフ<br>カット別</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥4,400</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">ヘッドスパ（60分）</div>
+      <div class="menu-desc">じっくり癒される本格コース<br>カット別</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥7,700</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">ハニースパ</div>
+      <div class="menu-desc">ハチミツパックで頭皮を保湿・柔軟に<br>髪にハリコシを与えふんわり仕上げ　カット別</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">¥5,500</div>
+    </div>
+  </div>
+</div>
+
+<div class="cat-divider"></div>
+
+<!-- オプション -->
+<div class="cat-block">
+  <div class="cat-label">
+    <div class="cat-label-line"></div>
+    <div class="cat-label-text">OPTION</div>
+    <div class="cat-label-line"></div>
+  </div>
+
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">炭酸スパシャンプー</div>
+      <div class="menu-desc">頭皮の血行促進・毛穴汚れを除去</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">+¥880</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">眉カット</div>
+      <div class="menu-desc">カットと同時施術のみ</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">+¥550</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-left">
+      <div class="menu-name">スチーム（カラー・パーマ追加）</div>
+      <div class="menu-desc">超微粒子スチームで薬剤浸透をサポート<br>ダメージを抑えながら仕上がりUP</div>
+    </div>
+    <div class="menu-right">
+      <div class="menu-price">+¥1,100</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  ※ カット・カラー・パーマのお直しはご利用から10日以内に再度ご来店いただければ無料でお直し可能です。<br>
+  ※ ロング料金：セミロング（あご下〜肩）+¥700 ／ ロング（肩〜脇）+¥1,200 ／ スーパーロング（脇下〜）+¥1,800<br>
+  ※ 指名料：スタイリスト +¥400 ／ トップスタイリスト +¥800 ／ ディレクター +¥1,100<br>
+  ※ 料金はすべて税込み表示です。
+</div>
+
+</body>
+</html>
